@@ -1,6 +1,7 @@
 import copy
 import csv
 import json
+import tempfile
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -858,18 +859,33 @@ def run_simulation(req: SimulationRunRequest, role: str = Depends(require_admin)
     return summary
 
 
+def _get_sumo_dir() -> Path:
+    preferred = RESULTS_DIR / "sumo"
+    try:
+        preferred.mkdir(parents=True, exist_ok=True)
+        probe = preferred / ".write_test"
+        probe.touch()
+        probe.unlink()
+        return preferred
+    except OSError:
+        fallback = Path(tempfile.gettempdir()) / "sumo"
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
+
+
 @router.post("/api/v1/simulation/export-sumo")
 def export_sumo_scenario(role: str = Depends(require_admin)):
     sim = DiscreteTimeSimulator(network=_network, random_seed=42)
     agents = sim.generate_evacuation_demand(count=50)
-    exporter = SUMOExporter(network=_network, output_dir=RESULTS_DIR / "sumo")
+    sumo_dir = _get_sumo_dir()
+    exporter = SUMOExporter(network=_network, output_dir=sumo_dir)
     net_path = exporter.export_network()
     rou_path = exporter.export_routes(agents)
     cfg_path = exporter.export_sumo_config()
 
     return {
         "status": "success",
-        "output_directory": str(RESULTS_DIR / "sumo"),
+        "output_directory": str(sumo_dir),
         "files_generated": [net_path.name, rou_path.name, cfg_path.name],
         "download_urls": {
             net_path.name: f"/api/v1/export/sumo/{net_path.name}",
@@ -893,7 +909,9 @@ def download_sumo_file(filename: str):
     allowed = {"chennai.net.xml", "chennai.rou.xml", "chennai.sumocfg"}
     if filename not in allowed:
         raise HTTPException(status_code=400, detail="Invalid SUMO file name")
-    file_path = RESULTS_DIR / "sumo" / filename
+    file_path = _get_sumo_dir() / filename
+    if not file_path.exists():
+        file_path = RESULTS_DIR / "sumo" / filename
     if not file_path.exists():
         raise HTTPException(status_code=404, detail="SUMO file not generated yet")
     return FileResponse(path=str(file_path), filename=filename, media_type="application/xml")

@@ -12,9 +12,12 @@ TABLES_DIR = RESULTS_DIR / "tables"
 FIGURES_DIR = RESULTS_DIR / "figures"
 DOCS_DIR = BASE_DIR / "docs"
 
-# Create directories if they do not exist
+# Create directories if they do not exist (safe on read-only serverless filesystems)
 for p in [DATA_DIR, RAW_DATA_DIR, PROCESSED_DATA_DIR, SCENARIO_DATA_DIR, RESULTS_DIR, TABLES_DIR, FIGURES_DIR, DOCS_DIR]:
-    p.mkdir(parents=True, exist_ok=True)
+    try:
+        p.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
 
 class AHPWeights(BaseModel):
     hazard: float = 0.38

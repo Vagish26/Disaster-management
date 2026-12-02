@@ -1,0 +1,36 @@
+{
+  "model_type": "Random Forest Spatial Classifier",
+  "is_trained": true,
+  "train_samples": 40,
+  "test_samples": 30,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1_score": 0.9231,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "confusion_matrix": [
+      [
+        16,
+        0
+      ],
+      [
+        2,
+        12
+      ]
+    ]
+  },
+  "feature_importance": {
+    "elevation_m": 0.6336,
+    "slope_pct": 0.0783,
+    "distance_to_river_m": 0.1846,
+    "rainfall_mm": 0.0744,
+    "road_rank": 0.0291,
+    "twi_approx": 0.0
+  },
+  "honesty_disclaimer": {
+    "label_provenance": "Historical 2015 Adyar River Flood Inundation & Topographic Wetness Derived Index",
+    "is_illustrative": true,
+    "statement": "Notice: Machine learning predictions are illustrative empirical benchmarks. Operational flood evacuations require certified ground reconnaissance and hydrodynamic verification."
+  }
+}

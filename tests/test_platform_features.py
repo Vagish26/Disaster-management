@@ -104,3 +104,16 @@ def test_citizen_hazard_report_and_docs():
     docs = get_methodology_and_docs()
     assert "Copernicus" in docs["data_doc"]
     assert len(docs["benchmark_summary"]) == 4
+
+
+def test_vercel_entrypoint_and_ml_cache():
+    from pathlib import Path
+    from api.index import app
+    from src.config import TABLES_DIR
+    from src.ml.flood_susceptibility_model import FloodSusceptibilityModel
+
+    assert app is not None
+    res = FloodSusceptibilityModel().train_and_evaluate()
+    assert res["is_trained"] is True
+    assert (TABLES_DIR / "ml_evaluation_summary.json").exists()
+
