@@ -1,0 +1,4 @@
+comparison,metric,mean_diff,wilcoxon_stat,wilcoxon_p_value,paired_ttest_stat,paired_ttest_p_value,statistically_significant
+D* Lite vs dijkstra,latency_ms,0.026833333333333334,170.5,0.20221342346103455,1.235802418882215,0.2264492452129187,False
+D* Lite vs a_star,latency_ms,0.06106666666666667,101.5,0.007047424302273109,3.074092301467222,0.004567051174198605,True
+D* Lite vs time_dependent_astar,latency_ms,0.05796666666666666,110.0,0.010598260909318924,2.8473139102908473,0.008018718912193775,True

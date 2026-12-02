@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  evacuation-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: disaster-evacuation-chennai
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - ADMIN_API_KEY=admin-secret-disaster-mgmt-2026
+      - VIEWER_API_KEY=viewer-guest-access-chennai
+      - API_RATE_LIMIT=120
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    volumes:
+      - ./results:/app/results
+      - ./data:/app/data
+

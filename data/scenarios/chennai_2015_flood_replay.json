@@ -1,0 +1,71 @@
+{
+  "scenario_id": "CHENNAI_2015_MEGAFLOOD",
+  "name": "December 2015 Chennai Adyar River Basin & Chembarambakkam Replay",
+  "description": "Historical flood progression modeled after the 29,000 cusecs surplus outflow breach along the Adyar river corridor (Mudichur -> Saidapet -> Kotturpuram -> Adyar Estuary) and Velachery-Pallikaranai depression.",
+  "time_step_seconds": 30,
+  "duration_seconds": 3600,
+  "hazard_evolution": [
+    {
+      "time_seconds": 0,
+      "description": "T=0: Heavy torrential rainfall ongoing. Low-lying depressions starting to accumulate standing water.",
+      "affected_nodes": {
+        "N_MUDICHUR_01": {"water_depth_m": 0.20, "hazard_level": 0.33, "blocked": false},
+        "N_VELACHERY_01": {"water_depth_m": 0.15, "hazard_level": 0.25, "blocked": false},
+        "N_SAIDAPET_01": {"water_depth_m": 0.10, "hazard_level": 0.16, "blocked": false}
+      },
+      "affected_edges": {
+        "E_MUD_TAMB_01": {"hazard_level": 0.30, "speed_factor": 0.70, "blocked": false},
+        "E_VELA_MADIP_01": {"hazard_level": 0.20, "speed_factor": 0.80, "blocked": false}
+      }
+    },
+    {
+      "time_seconds": 600,
+      "description": "T=10min: Chembarambakkam reservoir discharge reaches Adyar headwaters; water begins overtopping Saidapet Causeway.",
+      "affected_nodes": {
+        "N_MUDICHUR_01": {"water_depth_m": 0.45, "hazard_level": 0.75, "blocked": false},
+        "N_SAIDAPET_01": {"water_depth_m": 0.35, "hazard_level": 0.58, "blocked": false},
+        "N_KOTTUR_01": {"water_depth_m": 0.25, "hazard_level": 0.41, "blocked": false},
+        "N_VELACHERY_01": {"water_depth_m": 0.35, "hazard_level": 0.58, "blocked": false}
+      },
+      "affected_edges": {
+        "E_SAIDA_BRIDGE_01": {"hazard_level": 0.60, "speed_factor": 0.35, "blocked": false},
+        "E_MUD_TAMB_01": {"hazard_level": 0.70, "speed_factor": 0.25, "blocked": false},
+        "E_VELA_MADIP_01": {"hazard_level": 0.50, "speed_factor": 0.50, "blocked": false}
+      }
+    },
+    {
+      "time_seconds": 1200,
+      "description": "T=20min: Saidapet Bridge submerged; Kotturpuram River Road breached. Edges severed.",
+      "affected_nodes": {
+        "N_SAIDAPET_01": {"water_depth_m": 0.85, "hazard_level": 1.0, "blocked": true},
+        "N_KOTTUR_01": {"water_depth_m": 0.70, "hazard_level": 1.0, "blocked": true},
+        "N_MUDICHUR_01": {"water_depth_m": 0.90, "hazard_level": 1.0, "blocked": true},
+        "N_VELACHERY_01": {"water_depth_m": 0.65, "hazard_level": 1.0, "blocked": true}
+      },
+      "affected_edges": {
+        "E_SAIDA_BRIDGE_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_KOTTUR_RIVER_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_MUD_TAMB_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_VELA_GUINDY_01": {"hazard_level": 0.80, "speed_factor": 0.20, "blocked": false}
+      }
+    },
+    {
+      "time_seconds": 2400,
+      "description": "T=40min: Peak inundation along Adyar river corridor. Evacuees must reroute via elevated Kathipara and Mount Road arterial flyovers.",
+      "affected_nodes": {
+        "N_SAIDAPET_01": {"water_depth_m": 1.20, "hazard_level": 1.0, "blocked": true},
+        "N_KOTTUR_01": {"water_depth_m": 1.10, "hazard_level": 1.0, "blocked": true},
+        "N_MUDICHUR_01": {"water_depth_m": 1.35, "hazard_level": 1.0, "blocked": true},
+        "N_VELACHERY_01": {"water_depth_m": 0.95, "hazard_level": 1.0, "blocked": true},
+        "N_PORUR_01": {"water_depth_m": 0.40, "hazard_level": 0.66, "blocked": false}
+      },
+      "affected_edges": {
+        "E_SAIDA_BRIDGE_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_KOTTUR_RIVER_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_MUD_TAMB_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_VELA_MADIP_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_VELA_GUINDY_01": {"hazard_level": 0.90, "speed_factor": 0.10, "blocked": false}
+      }
+    }
+  ]
+}

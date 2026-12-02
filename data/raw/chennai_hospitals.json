@@ -1,0 +1,68 @@
+[
+  {
+    "id": "HOSP_01",
+    "name": "MIOT International Hospital",
+    "lat": 13.0211,
+    "lon": 80.1846,
+    "elevation_m": 13.5,
+    "emergency_beds": 120,
+    "phone": "+91 44 4200 2288",
+    "wheelchair_accessible": true,
+    "zone": "Manapakkam"
+  },
+  {
+    "id": "HOSP_02",
+    "name": "Fortis Malar Hospital Adyar",
+    "lat": 13.0099,
+    "lon": 80.2568,
+    "elevation_m": 6.0,
+    "emergency_beds": 65,
+    "phone": "+91 44 4289 2222",
+    "wheelchair_accessible": true,
+    "zone": "Adyar"
+  },
+  {
+    "id": "HOSP_03",
+    "name": "Apollo Hospitals Greams Road",
+    "lat": 13.0632,
+    "lon": 80.2516,
+    "elevation_m": 11.8,
+    "emergency_beds": 180,
+    "phone": "+91 44 2829 3333",
+    "wheelchair_accessible": true,
+    "zone": "Nungambakkam"
+  },
+  {
+    "id": "HOSP_04",
+    "name": "Government Royapettah Hospital",
+    "lat": 13.0539,
+    "lon": 80.2646,
+    "elevation_m": 9.2,
+    "emergency_beds": 210,
+    "phone": "+91 44 2848 3051",
+    "wheelchair_accessible": true,
+    "zone": "Royapettah"
+  },
+  {
+    "id": "HOSP_05",
+    "name": "ESIC Medical College Hospital KK Nagar",
+    "lat": 13.0355,
+    "lon": 80.2079,
+    "elevation_m": 15.2,
+    "emergency_beds": 150,
+    "phone": "+91 44 2474 8959",
+    "wheelchair_accessible": true,
+    "zone": "KK Nagar"
+  },
+  {
+    "id": "HOSP_06",
+    "name": "Chromepet Government General Hospital",
+    "lat": 12.9516,
+    "lon": 80.1413,
+    "elevation_m": 22.0,
+    "emergency_beds": 140,
+    "phone": "+91 44 2238 4560",
+    "wheelchair_accessible": true,
+    "zone": "Tambaram"
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "source": "India Meteorological Department (IMD) Regional Meteorological Centre, Chennai",
+  "disaster_event": "2015 Chennai Mega-Floods",
+  "dates": "2015-11-28 to 2015-12-04",
+  "units": "millimeters (mm)",
+  "stations": [
+    {
+      "station_id": "IMD_CHEN_01",
+      "name": "Meenambakkam (Airport)",
+      "lat": 12.9941,
+      "lon": 80.1809,
+      "daily_rainfall_mm": {
+        "2015-11-28": 18.2,
+        "2015-11-29": 35.6,
+        "2015-11-30": 68.4,
+        "2015-12-01": 345.0,
+        "2015-12-02": 294.0,
+        "2015-12-03": 42.1,
+        "2015-12-04": 12.0
+      },
+      "peak_hourly_intensity_mm_h": 48.5
+    },
+    {
+      "station_id": "IMD_CHEN_02",
+      "name": "Nungambakkam (City Core)",
+      "lat": 13.0600,
+      "lon": 80.2400,
+      "daily_rainfall_mm": {
+        "2015-11-28": 22.0,
+        "2015-11-29": 41.0,
+        "2015-11-30": 58.2,
+        "2015-12-01": 290.0,
+        "2015-12-02": 375.0,
+        "2015-12-03": 38.0,
+        "2015-12-04": 8.5
+      },
+      "peak_hourly_intensity_mm_h": 52.0
+    },
+    {
+      "station_id": "IMD_CHEN_03",
+      "name": "Chembarambakkam Catchment",
+      "lat": 13.0118,
+      "lon": 80.0578,
+      "daily_rainfall_mm": {
+        "2015-11-28": 30.5,
+        "2015-11-29": 65.0,
+        "2015-11-30": 110.0,
+        "2015-12-01": 475.0,
+        "2015-12-02": 390.0,
+        "2015-12-03": 65.0,
+        "2015-12-04": 15.0
+      },
+      "peak_hourly_intensity_mm_h": 68.0,
+      "reservoir_discharge_cusecs": {
+        "2015-12-01T12:00:00": 8000,
+        "2015-12-01T18:00:00": 20000,
+        "2015-12-02T00:00:00": 29000,
+        "2015-12-02T06:00:00": 25000,
+        "2015-12-02T12:00:00": 14000
+      }
+    },
+    {
+      "station_id": "IMD_CHEN_04",
+      "name": "Tambaram Airforce Station",
+      "lat": 12.9230,
+      "lon": 80.1210,
+      "daily_rainfall_mm": {
+        "2015-11-28": 28.0,
+        "2015-11-29": 55.4,
+        "2015-11-30": 95.0,
+        "2015-12-01": 490.0,
+        "2015-12-02": 310.0,
+        "2015-12-03": 50.0,
+        "2015-12-04": 10.0
+      },
+      "peak_hourly_intensity_mm_h": 65.0
+    }
+  ]
+}

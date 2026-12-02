@@ -1,0 +1,35 @@
+{
+  "source": "Copernicus DEM GLO-30 & NASA SRTM 30m Global Elevation",
+  "region": "Chennai Metropolitan Area",
+  "coordinate_system": "WGS84 (EPSG:4326)",
+  "datum": "EGM96 geoid",
+  "key_locations": [
+    {"name": "Chembarambakkam Lake Catchment", "lat": 13.0118, "lon": 80.0578, "elevation_m": 26.4},
+    {"name": "Poonamallee Junction", "lat": 13.0470, "lon": 80.0980, "elevation_m": 23.1},
+    {"name": "Porur Lake Junction", "lat": 13.0360, "lon": 80.1550, "elevation_m": 15.8},
+    {"name": "Ramapuram Adyar River Bank", "lat": 13.0310, "lon": 80.1820, "elevation_m": 11.2},
+    {"name": "Kathipara Guindy Junction", "lat": 13.0070, "lon": 80.2030, "elevation_m": 14.5},
+    {"name": "Saidapet Bridge (Adyar Crossing)", "lat": 13.0180, "lon": 80.2220, "elevation_m": 6.8},
+    {"name": "Kotturpuram River Bend", "lat": 13.0170, "lon": 80.2420, "elevation_m": 5.2},
+    {"name": "Adyar Estuary / Malar Hospital", "lat": 13.0065, "lon": 80.2570, "elevation_m": 4.1},
+    {"name": "Velachery Marsh Depression", "lat": 12.9780, "lon": 80.2190, "elevation_m": 5.4},
+    {"name": "T. Nagar Panagal Park", "lat": 13.0405, "lon": 80.2320, "elevation_m": 12.8},
+    {"name": "Nungambakkam High Road", "lat": 13.0610, "lon": 80.2430, "elevation_m": 11.5},
+    {"name": "Chennai Central Station", "lat": 13.0827, "lon": 80.2707, "elevation_m": 8.2},
+    {"name": "Marina Beach Kamarajar Salai", "lat": 13.0520, "lon": 80.2830, "elevation_m": 4.5},
+    {"name": "Tambaram GST Road", "lat": 12.9240, "lon": 80.1260, "elevation_m": 25.0},
+    {"name": "Mudichur Lowland Basin", "lat": 12.9110, "lon": 80.0880, "elevation_m": 14.2},
+    {"name": "Pallikaranai Wetland", "lat": 12.9350, "lon": 80.2150, "elevation_m": 3.8},
+    {"name": "OMR Sholinganallur", "lat": 12.9010, "lon": 80.2280, "elevation_m": 7.5},
+    {"name": "Koyambedu CMBT", "lat": 13.0680, "lon": 80.2050, "elevation_m": 18.2},
+    {"name": "Anna Nagar Roundtana", "lat": 13.0850, "lon": 80.2120, "elevation_m": 17.5},
+    {"name": "Madipakkam Lake Basin", "lat": 12.9640, "lon": 80.1980, "elevation_m": 6.2}
+  ],
+  "grid_interpolator": {
+    "lat_min": 12.88,
+    "lat_max": 13.12,
+    "lon_min": 80.05,
+    "lon_max": 80.30,
+    "default_coastal_gradient": 0.0008
+  }
+}

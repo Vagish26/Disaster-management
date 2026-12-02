@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chennai Resilient Nav — Disaster Evacuation & Research Platform</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Leaflet & Plugins -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <i data-lucide="shield-alert"></i>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 data-i18n="app_title">Chennai Resilient Nav</h1>
+            <span class="demo-pill" data-i18n="demo_badge">DEMO MODE • 2015 Replay</span>
+          </div>
+          <p class="brand-sub">Chennai Metropolitan Evacuation &amp; Flood Routing Decision Support</p>
+        </div>
+      </div>
+
+      <!-- Audience Mode Tabs -->
+      <div class="mode-switcher" role="tablist" aria-label="Application Mode">
+        <button id="tab-citizen" class="mode-tab active" role="tab" aria-selected="true" data-mode="citizen">
+          <i data-lucide="life-buoy"></i>
+          <span data-i18n="mode_citizen">Citizen / Emergency</span>
+        </button>
+        <button id="tab-analyst" class="mode-tab" role="tab" aria-selected="false" data-mode="analyst">
+          <i data-lucide="bar-chart-3"></i>
+          <span data-i18n="mode_analyst">Analyst / Research</span>
+        </button>
+      </div>
+
+      <!-- Global Utilities -->
+      <div class="topbar-controls">
+        <button id="btn-open-methodology" class="btn btn-ghost btn-sm" aria-label="Methodology and Data Sources">
+          <i data-lucide="book-open"></i>
+          <span data-i18n="nav_methodology">Methodology &amp; Data</span>
+        </button>
+        <button id="btn-start-tour" class="btn btn-ghost btn-sm" aria-label="Start Guided Tour">
+          <i data-lucide="help-circle"></i>
+          <span data-i18n="nav_tour">Tour</span>
+        </button>
+        <div class="lang-switcher" role="group" aria-label="Language selection">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+          <button class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+        <button id="btn-toggle-offline" class="btn btn-ghost btn-sm" aria-pressed="false" title="Toggle Low-Bandwidth Offline Mode">
+          <i data-lucide="wifi"></i>
+          <span id="offline-label" data-i18n="online_live">Online</span>
+        </button>
+        <button id="btn-open-sos" class="btn btn-danger btn-sm" aria-label="Open Emergency SOS and Helplines">
+          <i data-lucide="phone-call"></i>
+          <span data-i18n="btn_sos">SOS Emergency</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Trust, Credibility & Live Telemetry Status Bar -->
+    <div class="trust-bar" role="status" aria-live="polite">
+      <div class="trust-left">
+        <i data-lucide="info" class="icon-xs"></i>
+        <strong data-i18n="disclaimer_text">Decision support only, not an official advisory.</strong>
+        <span class="trust-links">
+          <span data-i18n="official_links">Official Channels:</span>
+          <a href="https://chennaicorporation.gov.in" target="_blank" rel="noopener">GCC (1913)</a> &bull;
+          <a href="https://www.tnsdma.tn.gov.in" target="_blank" rel="noopener">TNDMA (1070)</a> &bull;
+          <a href="https://mausam.imd.gov.in" target="_blank" rel="noopener">IMD Chennai</a>
+        </span>
+      </div>
+      <div class="trust-right">
+        <span class="status-chip">
+          <span class="dot-live" id="status-dot"></span>
+          <span data-i18n="sensors_online">Sensors online:</span>
+          <strong id="status-sensors">14/16</strong>
+        </span>
+        <span class="status-chip">
+          <i data-lucide="clock" class="icon-xs"></i>
+          <span data-i18n="last_update">Last update:</span>
+          <strong id="status-updated">Just now</strong>
+        </span>
+      </div>
+    </div>
+
+    <!-- API Error / Offline Notification Banner -->
+    <div id="api-error-banner" class="api-error-banner" style="display:none;" role="alert">
+      <i data-lucide="alert-triangle"></i>
+      <span id="api-error-text">Unable to reach routing server. Switching to cached offline shelter data.</span>
+      <button id="btn-retry-api" class="btn btn-ghost btn-xs">Retry</button>
+    </div>
+
+    <!-- Main Split Layout -->
+    <div class="workspace">
+      <!-- Left Drawer (Bottom Sheet on Mobile) -->
+      <aside id="control-drawer" class="drawer" aria-label="Navigation and Analysis Controls">
+        <!-- Mobile Bottom Sheet Drag Handle -->
+        <button id="btn-mobile-sheet-toggle" class="mobile-sheet-handle" aria-label="Expand or collapse panel">
+          <span class="handle-bar"></span>
+          <span class="handle-text">Controls &amp; Shelters</span>
+        </button>
+
+        <!-- ==================== CITIZEN / EMERGENCY MODE ==================== -->
+        <div id="panel-citizen" class="mode-panel active">
+          <!-- Single Primary Emergency Action -->
+          <div class="card card-hero" id="tour-step-1">
+            <button id="btn-find-nearest" class="btn btn-primary btn-lg btn-block">
+              <i data-lucide="navigation"></i>
+              <span data-i18n="find_nearest_cta">Find Nearest Safe Shelter</span>
+            </button>
+            <p class="card-hint">Finds the closest flood-free shelter matching your accessibility needs.</p>
+          </div>
+
+          <!-- Location & Custom Two-Line Shelter Picker -->
+          <div class="card" id="tour-step-2">
+            <div class="card-head">
+              <i data-lucide="map-pin"></i>
+              <span data-i18n="origin_label">Starting Location</span>
+            </div>
+
+            <div class="search-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="input-search" placeholder="Search Chennai area (e.g. Velachery, Adyar)..." data-i18n-placeholder="search_placeholder" autocomplete="off" aria-label="Search Chennai area" />
+              <div id="search-results" class="autocomplete-list" role="listbox"></div>
+            </div>
+
+            <div class="form-row">
+              <select id="select-origin" aria-label="Select Starting Junction">
+                <option value="N_MUDICHUR_01">Mudichur Lowland Junction</option>
+                <option value="N_VELACHERY_01">Velachery Bypass Main Road</option>
+                <option value="N_SAIDAPET_01">Saidapet Bridge (Adyar River)</option>
+                <option value="N_KOTTUR_01">Kotturpuram River Road</option>
+                <option value="N_MADIPAKKAM_01">Madipakkam Koot Road</option>
+                <option value="N_PORUR_01">Porur Roundabout</option>
+                <option value="N_TAMBARAM_01">Tambaram GST Hub</option>
+                <option value="N_TNAGAR_01">T. Nagar Panagal Park</option>
+              </select>
+              <button id="btn-gps-locate" class="btn btn-secondary btn-icon-only" title="Use My GPS Location" aria-label="Use My GPS Location">
+                <i data-lucide="crosshair"></i>
+              </button>
+            </div>
+
+            <!-- Custom Two-Line Destination Shelter Select (No Truncation) -->
+            <div class="form-group">
+              <label class="field-label" data-i18n="dest_label">Relief Shelter</label>
+              <div class="custom-select" id="custom-shelter-select">
+                <button type="button" class="custom-select-trigger" id="shelter-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <div class="cs-main">
+                    <span class="cs-title" id="cs-selected-name">Saidapet Community Relief Center</span>
+                    <span class="cs-sub" id="cs-selected-meta">820 / 1,500 occupied &bull; Medical &bull; Wheelchair OK</span>
+                  </div>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="custom-select-menu" id="shelter-select-menu" role="listbox"></div>
+              </div>
+            </div>
+
+            <!-- Vulnerable-User & Travel Options -->
+            <div class="form-group">
+              <label class="field-label" data-i18n="travel_options">Travel &amp; Accessibility Options</label>
+              <div class="segmented-row" role="group" aria-label="Travel Mode">
+                <button type="button" class="seg-btn active" data-travel="driving" id="btn-mode-drive">
+                  <i data-lucide="car"></i>
+                  <span data-i18n="mode_drive">Vehicle</span>
+                </button>
+                <button type="button" class="seg-btn" data-travel="walking" id="btn-mode-walk">
+                  <i data-lucide="footprints"></i>
+                  <span data-i18n="mode_walk">Walking</span>
+                </button>
+              </div>
+              <div class="chip-toggles">
+                <button type="button" class="toggle-chip" id="opt-wheelchair" aria-pressed="false">
+                  <i data-lucide="accessibility"></i>
+                  <span data-i18n="opt_wheelchair">Wheelchair / Step-free</span>
+                </button>
+                <button type="button" class="toggle-chip" id="opt-stairs" aria-pressed="false">
+                  <i data-lucide="arrow-up-right"></i>
+                  <span data-i18n="opt_stairs">Avoid Stairs / Steep</span>
+                </button>
+                <button type="button" class="toggle-chip" id="opt-elderly" aria-pressed="false">
+                  <i data-lucide="heart-pulse"></i>
+                  <span data-i18n="opt_elderly">Elderly-Friendly</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="btn-plan-citizen" class="btn btn-secondary flex-1">
+                <i data-lucide="route"></i>
+                <span data-i18n="btn_plan_route">Get Safe Route</span>
+              </button>
+              <button id="btn-compare-fast-safe" class="btn btn-outline flex-1">
+                <i data-lucide="git-compare"></i>
+                <span data-i18n="btn_fastest_safest">Fastest vs. Safest</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Route Result & Plain-English Explanation Card -->
+          <div class="card" id="citizen-route-card">
+            <div class="card-head">
+              <i data-lucide="compass"></i>
+              <span data-i18n="directions_title">Turn-by-Turn Directions</span>
+            </div>
+
+            <!-- Empty / Loading / Error states -->
+            <div id="route-loading" class="skeleton-box" style="display:none;">
+              <div class="skeleton-line w-80"></div>
+              <div class="skeleton-line w-60"></div>
+              <div class="skeleton-line w-90"></div>
+            </div>
+
+            <div id="route-empty-state" class="empty-note">
+              <i data-lucide="map"></i>
+              <span>Select a starting point or tap <strong>Find Nearest Safe Shelter</strong> to see road-snapped directions.</span>
+            </div>
+
+            <div id="route-active-body" style="display:none;">
+              <div id="route-explanation-banner" class="explanation-banner">
+                <i data-lucide="shield-check"></i>
+                <span id="route-explanation-text">Avoided Saidapet Bridge (flooded, 45 cm). +4 min, but 78% safer.</span>
+              </div>
+
+              <div class="route-kpi-row">
+                <div class="kpi-mini">
+                  <span class="kpi-lbl">ETA</span>
+                  <strong id="citizen-eta">--</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span class="kpi-lbl">Distance</span>
+                  <strong id="citizen-dist">--</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span class="kpi-lbl">Geometry</span>
+                  <strong id="citizen-snap">Road-snapped</strong>
+                </div>
+              </div>
+
+              <!-- Side-by-side Fastest vs Safest comparison box -->
+              <div id="fast-safe-box" class="fast-safe-box" style="display:none;"></div>
+
+              <div class="nav-cta-row">
+                <button id="btn-start-navigation" class="btn btn-primary btn-sm flex-1">
+                  <i data-lucide="play"></i>
+                  <span data-i18n="btn_start_nav">Start Navigation</span>
+                </button>
+                <a id="link-google-maps" href="#" target="_blank" rel="noopener" class="btn btn-gmaps btn-sm flex-1">
+                  <i data-lucide="external-link"></i>
+                  <span data-i18n="btn_gmaps">Google Maps</span>
+                </a>
+              </div>
+
+              <div class="share-row">
+                <span class="share-lbl">Share route:</span>
+                <a id="btn-share-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">
+                  <i data-lucide="message-circle"></i>
+                  <span data-i18n="btn_share_wa">WhatsApp</span>
+                </a>
+                <a id="btn-share-sms" href="#" class="btn btn-ghost btn-xs">
+                  <i data-lucide="smartphone"></i>
+                  <span data-i18n="btn_share_sms">SMS</span>
+                </a>
+              </div>
+
+              <ol id="citizen-steps-list" class="steps-list"></ol>
+            </div>
+          </div>
+
+          <!-- Hazard Reporting & Live Feed -->
+          <div class="card">
+            <div class="card-head-between">
+              <div class="card-head">
+                <i data-lucide="alert-octagon"></i>
+                <span>Live Flood Reports</span>
+              </div>
+              <button id="btn-open-hazard-modal" class="btn btn-outline btn-xs">
+                <i data-lucide="camera"></i>
+                <span data-i18n="btn_report_hazard">Report Flood</span>
+              </button>
+            </div>
+            <div id="hazard-feed-list" class="hazard-feed-list"></div>
+          </div>
+
+          <!-- Nearby Relief Shelters List -->
+          <div class="card">
+            <div class="card-head">
+              <i data-lucide="building-2"></i>
+              <span data-i18n="shelters_title">Nearby Relief Shelters</span>
+            </div>
+            <div id="citizen-shelters-list" class="shelters-cards-list"></div>
+          </div>
+        </div>
+
+        <!-- ==================== ANALYST / RESEARCH MODE ==================== -->
+        <div id="panel-analyst" class="mode-panel" style="display:none;">
+          <!-- Scenario & Simulation Playback -->
+          <div class="card">
+            <div class="card-head">
+              <i data-lucide="sliders"></i>
+              <span>Scenario &amp; Discrete Simulator (Phase 6)</span>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="select-scenario">Disaster Scenario</label>
+              <select id="select-scenario">
+                <option value="CHENNAI_2015_MEGAFLOOD">2015 Chennai Mega-Flood Replay (Adyar Basin)</option>
+                <option value="CYCLONE_SURGE_COASTAL">Bay of Bengal Cyclone Storm Surge</option>
+                <option value="CUSTOM_RAINFALL">Custom Rainfall Intensity Scenario</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="custom-rainfall-group" style="display:none;">
+              <label class="field-label" for="slider-rainfall">
+                Rainfall Intensity: <strong id="rainfall-val-label">380 mm / 24h</strong>
+              </label>
+              <input type="range" id="slider-rainfall" min="50" max="600" step="10" value="380" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="field-label" for="input-evac-count">Evacuees</label>
+                <input type="number" id="input-evac-count" value="150" min="10" max="1000" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="input-sim-seed">Random Seed</label>
+                <input type="number" id="input-sim-seed" value="42" min="1" max="9999" />
+              </div>
+            </div>
+
+            <button id="btn-run-sim-analyst" class="btn btn-primary btn-block">
+              <i data-lucide="play-circle"></i>
+              <span>Run 30s Discrete Simulation</span>
+            </button>
+
+            <!-- Simulation Playback Controls -->
+            <div class="playback-bar" id="sim-playback-bar">
+              <button id="btn-sim-play-pause" class="btn btn-secondary btn-xs" disabled>
+                <i data-lucide="play"></i>
+                <span>Animate Evacuees</span>
+              </button>
+              <div class="speed-group" role="group" aria-label="Playback Speed">
+                <button class="speed-btn active" data-speed="1">1x</button>
+                <button class="speed-btn" data-speed="2">2x</button>
+                <button class="speed-btn" data-speed="5">5x</button>
+              </div>
+              <span id="sim-playback-clock" class="mono-tag">T+0m</span>
+            </div>
+
+            <!-- Pre-populated Simulation KPIs -->
+            <div class="metric-grid" id="analyst-sim-kpis">
+              <div class="metric-tile">
+                <span class="m-lbl">Success Rate</span>
+                <strong class="m-val" id="an-success">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="m-lbl">Mean Evac Time</span>
+                <strong class="m-val" id="an-time">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="m-lbl">Hazard Exposure</span>
+                <strong class="m-val" id="an-hazard">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="m-lbl">Replan Latency</span>
+                <strong class="m-val" id="an-latency">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Router Benchmark Charts (Pre-populated) -->
+          <div class="card">
+            <div class="card-head-between">
+              <div class="card-head">
+                <i data-lucide="activity"></i>
+                <span>4-Router Benchmark (N=30 Seeds, 95% CI)</span>
+              </div>
+              <button id="btn-live-4router" class="btn btn-outline btn-xs">
+                <i data-lucide="refresh-cw"></i>
+                <span>Live Query</span>
+              </button>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-ci-bars" height="190"></canvas>
+            </div>
+            <div class="chart-box mt-12">
+              <canvas id="chart-time-hazard" height="190"></canvas>
+            </div>
+            <div id="live-4router-summary" class="mini-note">
+              Showing pre-computed 30-seed benchmark results. Click "Live Query" to benchmark the active origin/destination pair.
+            </div>
+          </div>
+
+          <!-- Spatial ML Evaluation -->
+          <div class="card">
+            <div class="card-head">
+              <i data-lucide="cpu"></i>
+              <span>Spatial ML Flood Susceptibility</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric-tile"><span class="m-lbl">Precision</span><strong class="m-val" id="an-ml-p">--</strong></div>
+              <div class="metric-tile"><span class="m-lbl">Recall</span><strong class="m-val" id="an-ml-r">--</strong></div>
+              <div class="metric-tile"><span class="m-lbl">F1-Score</span><strong class="m-val" id="an-ml-f1">--</strong></div>
+              <div class="metric-tile"><span class="m-lbl">ROC-AUC</span><strong class="m-val" id="an-ml-auc">--</strong></div>
+            </div>
+            <div class="chart-box mt-12">
+              <canvas id="chart-ml-importance" height="150"></canvas>
+            </div>
+            <div class="honesty-callout">
+              <i data-lucide="alert-circle"></i>
+              <span>Illustrative empirical benchmark (spatial Adyar split). Not a certified hydraulic safety certificate.</span>
+            </div>
+          </div>
+
+          <!-- Exports & Live Telemetry -->
+          <div class="card">
+            <div class="card-head">
+              <i data-lucide="download"></i>
+              <span>Research Exports &amp; Live Ingestion</span>
+            </div>
+            <div class="export-grid">
+              <a href="/api/v1/export/benchmark-csv?dataset=seeds" class="btn btn-secondary btn-xs">
+                <i data-lucide="file-spreadsheet"></i>
+                <span>Export CSV</span>
+              </a>
+              <button id="btn-export-pdf" class="btn btn-secondary btn-xs">
+                <i data-lucide="file-text"></i>
+                <span>PDF Report</span>
+              </button>
+              <button id="btn-export-sumo" class="btn btn-secondary btn-xs">
+                <i data-lucide="box"></i>
+                <span>Export SUMO</span>
+              </button>
+              <button id="btn-ingestion-tick" class="btn btn-outline btn-xs">
+                <i data-lucide="radio"></i>
+                <span>Telemetry +5m</span>
+              </button>
+            </div>
+            <div id="sumo-download-links" class="sumo-links" style="display:none;"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Full-Height Interactive Map Canvas -->
+      <main class="map-area" role="main">
+        <div id="map" aria-label="Chennai Evacuation Interactive Map"></div>
+
+        <!-- Live Guided Navigation Top Banner (when Start Navigation clicked) -->
+        <div id="live-nav-banner" class="live-nav-banner" style="display:none;" role="region" aria-label="Active Navigation Step">
+          <div class="nav-step-icon"><i data-lucide="corner-up-right"></i></div>
+          <div class="nav-step-body">
+            <div class="nav-step-title" id="live-nav-instruction">Head toward Saidapet Bridge</div>
+            <div class="nav-step-meta" id="live-nav-meta">Step 1 of 4 &bull; 1.2 km &bull; Clear Road</div>
+          </div>
+          <div class="nav-step-actions">
+            <button id="btn-nav-prev" class="btn btn-ghost btn-xs" aria-label="Previous step"><i data-lucide="chevron-left"></i></button>
+            <button id="btn-nav-next" class="btn btn-primary btn-xs" aria-label="Next step"><i data-lucide="chevron-right"></i></button>
+            <button id="btn-nav-stop" class="btn btn-ghost btn-xs" aria-label="Stop navigation"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+
+        <!-- Flood-Depth Replay Time Slider (Top-Left/Center) -->
+        <div class="flood-replay-widget" id="tour-step-3">
+          <div class="replay-header">
+            <div class="replay-title">
+              <i data-lucide="waves"></i>
+              <span data-i18n="replay_title">2015 Flood Replay</span>
+              <span class="source-tag" title="ISRO Bhuvan / IMD Historical Replay">ISRO / IMD</span>
+            </div>
+            <span class="replay-time-pill" id="replay-time-label">T + 0 min</span>
+          </div>
+          <div class="replay-controls">
+            <button id="btn-replay-toggle" class="btn btn-secondary btn-xs" aria-label="Play or pause flood replay">
+              <i data-lucide="play"></i>
+            </button>
+            <input type="range" id="slider-flood-time" min="0" max="3" step="1" value="0" aria-label="Flood replay time slider" />
+          </div>
+          <div id="replay-desc" class="replay-desc">T=0: Heavy rainfall ongoing. Low-lying depressions starting to accumulate water.</div>
+        </div>
+
+        <!-- Collapsible Map Layer Toggles (Top-Right) -->
+        <div class="layer-control-panel">
+          <button id="btn-toggle-layers" class="layer-toggle-head" aria-expanded="true">
+            <span><i data-lucide="layers"></i> Map Layers &amp; Sources</span>
+            <i data-lucide="chevron-up" id="layers-chevron"></i>
+          </button>
+          <div id="layers-body" class="layers-body">
+            <label class="layer-check">
+              <input type="checkbox" id="layer-shelters" checked />
+              <span class="l-name">Relief Shelters</span>
+              <span class="l-meta">GCC • Live</span>
+            </label>
+            <label class="layer-check">
+              <input type="checkbox" id="layer-hazards" checked />
+              <span class="l-name">Flood Heatmap</span>
+              <span class="l-meta">ISRO • 2015</span>
+            </label>
+            <label class="layer-check">
+              <input type="checkbox" id="layer-closed" checked />
+              <span class="l-name">Closed / Flooded Roads</span>
+              <span class="l-meta">Sensors • 2m ago</span>
+            </label>
+            <label class="layer-check">
+              <input type="checkbox" id="layer-hospitals" checked />
+              <span class="l-name">Hospitals</span>
+              <span class="l-meta">TN Health • Verified</span>
+            </label>
+            <label class="layer-check">
+              <input type="checkbox" id="layer-rainfall" />
+              <span class="l-name">IMD Rainfall Stations</span>
+              <span class="l-meta">IMD • Historical</span>
+            </label>
+            <div class="basemap-select-row">
+              <span>Basemap:</span>
+              <select id="select-basemap" aria-label="Choose basemap style">
+                <option value="clean_gmaps">Google Clean (No POIs)</option>
+                <option value="carto_clean">Carto Voyager Clean</option>
+                <option value="gmaps_hybrid">Google Satellite Hybrid</option>
+                <option value="gmaps_terrain">Google Terrain</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Accessible Hazard Legend (Bottom-Left) -->
+        <div class="legend-widget" id="legend-widget">
+          <button id="btn-toggle-legend" class="legend-toggle-btn" aria-expanded="true">
+            <span><i data-lucide="map-pin"></i> <span data-i18n="legend_title">Road &amp; Flood Legend</span></span>
+            <i data-lucide="chevron-down" id="legend-chevron"></i>
+          </button>
+          <div id="legend-body" class="legend-body">
+            <div class="leg-item">
+              <span class="leg-swatch swatch-clear" aria-hidden="true"></span>
+              <i data-lucide="check-circle-2" class="icon-xs text-green"></i>
+              <span data-i18n="legend_clear">Clear Road (Solid)</span>
+            </div>
+            <div class="leg-item">
+              <span class="leg-swatch swatch-caution" aria-hidden="true"></span>
+              <i data-lucide="alert-triangle" class="icon-xs text-amber"></i>
+              <span data-i18n="legend_caution">Flooded Caution (Dashed)</span>
+            </div>
+            <div class="leg-item">
+              <span class="leg-swatch swatch-blocked" aria-hidden="true"></span>
+              <i data-lucide="x-octagon" class="icon-xs text-red"></i>
+              <span data-i18n="legend_blocked">Blocked / Closed (Dotted)</span>
+            </div>
+            <div class="leg-item">
+              <span class="leg-swatch swatch-route" aria-hidden="true"></span>
+              <i data-lucide="navigation" class="icon-xs text-cyan"></i>
+              <span data-i18n="legend_route">Recommended Safe Route</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- SOS Emergency Modal -->
+  <div id="modal-sos" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="sos-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="sos-modal-title"><i data-lucide="phone-call"></i> <span data-i18n="sos_title">Emergency SOS &amp; Helplines</span></h3>
+        <button class="btn-close-modal" data-close="modal-sos" aria-label="Close SOS modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" data-i18n="sos_desc">Tap any helpline below to call immediately, or share your GPS location with family and responders.</p>
+        <div class="sos-call-grid">
+          <a href="tel:1913" class="sos-call-btn">
+            <strong>1913</strong>
+            <span>GCC Flood Control Room</span>
+          </a>
+          <a href="tel:1070" class="sos-call-btn">
+            <strong>1070</strong>
+            <span>TNDMA State Disaster</span>
+          </a>
+          <a href="tel:108" class="sos-call-btn">
+            <strong>108</strong>
+            <span>Emergency Ambulance</span>
+          </a>
+        </div>
+        <div class="sos-share-box">
+          <div class="sos-coords" id="sos-coords-display">Current Location: Detecting or using selected junction...</div>
+          <div class="action-row">
+            <a id="sos-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm flex-1">
+              <i data-lucide="message-circle"></i> Send GPS via WhatsApp
+            </a>
+            <a id="sos-sms-link" href="#" class="btn btn-secondary btn-sm flex-1">
+              <i data-lucide="smartphone"></i> Send GPS via SMS
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Citizen Hazard Report Modal (with Photo Upload) -->
+  <div id="modal-hazard" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="hazard-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="hazard-modal-title"><i data-lucide="alert-triangle"></i> Report Flooding or Road Block</h3>
+        <button class="btn-close-modal" data-close="modal-hazard" aria-label="Close Hazard modal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="form-hazard-report" class="modal-body">
+        <div class="form-group">
+          <label class="field-label" for="hazard-edge-select">Road Corridor (or click on map)</label>
+          <select id="hazard-edge-select"></select>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="hazard-depth-slider">
+            Estimated Water Depth: <strong id="hazard-depth-val">0.45 m (45 cm)</strong>
+          </label>
+          <input type="range" id="hazard-depth-slider" min="0.1" max="1.5" step="0.05" value="0.45" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="hazard-desc-input">Description</label>
+          <input type="text" id="hazard-desc-input" placeholder="e.g., Fallen tree / knee-deep water near bridge" required />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="hazard-photo-input">Upload Photo Evidence (Optional)</label>
+          <input type="file" id="hazard-photo-input" accept="image/*" />
+          <img id="hazard-photo-preview" class="photo-preview" alt="Uploaded hazard preview" style="display:none;" />
+        </div>
+        <p class="helper-note"><i data-lucide="info" class="icon-xs"></i> Citizen reports are marked <strong>Unverified</strong> until confirmed by a field sensor or operator.</p>
+        <div class="action-row mt-12">
+          <button type="button" class="btn btn-outline flex-1 btn-close-modal" data-close="modal-hazard">Cancel</button>
+          <button type="submit" class="btn btn-primary flex-1">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Methodology, Data Sources & Limitations Modal -->
+  <div id="modal-methodology" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="meth-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="meth-modal-title"><i data-lucide="book-open"></i> About, Data Sources, Methodology &amp; Limitations</h3>
+        <button class="btn-close-modal" data-close="modal-methodology" aria-label="Close Methodology modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" role="tablist">
+          <button class="m-tab active" data-mtab="about">About &amp; Data Sources</button>
+          <button class="m-tab" data-mtab="benchmarks">Benchmarks &amp; p-values</button>
+          <button class="m-tab" data-mtab="limitations">Limitations &amp; Ethics</button>
+        </div>
+        <div id="mtab-about" class="mtab-pane active"></div>
+        <div id="mtab-benchmarks" class="mtab-pane" style="display:none;"></div>
+        <div id="mtab-limitations" class="mtab-pane" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Step Onboarding Tooltip Tour -->
+  <div id="tour-overlay" class="tour-overlay" style="display:none;" role="dialog" aria-modal="true" aria-label="Platform Quick Tour">
+    <div class="tour-card" id="tour-card">
+      <div class="tour-step-badge" id="tour-step-num">Step 1 of 3</div>
+      <h4 id="tour-title">Choose Your View</h4>
+      <p id="tour-desc">Switch between Citizen / Emergency navigation and Analyst / Research benchmarks anytime from the top bar.</p>
+      <div class="tour-actions">
+        <button id="btn-tour-skip" class="btn btn-ghost btn-xs">Skip</button>
+        <button id="btn-tour-next" class="btn btn-primary btn-xs">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<?xml version="1.0" ?>
+<net version="1.16">
+  <location netOffset="0.0,0.0" convBoundary="80.0,12.8,80.4,13.2" origBoundary="80.0,12.8,80.4,13.2" projParameter="+proj=utm +zone=44 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+  <junction id="N_MUDICHUR_01" type="priority" x="9796.159999999316" y="12269.939999999875" incLanes="" intLanes=""/>
+  <junction id="N_TAMBARAM_01" type="priority" x="14026.32000000053" y="13706.959999999865" incLanes="" intLanes=""/>
+  <junction id="N_PORUR_01" type="priority" x="17254.600000000126" y="26087.439999999875" incLanes="" intLanes=""/>
+  <junction id="N_POONAMALLEE_01" type="priority" x="10909.359999999886" y="27303.379999999986" incLanes="" intLanes=""/>
+  <junction id="N_RAMAPURAM_01" type="priority" x="20260.24000000024" y="25534.739999999987" incLanes="" intLanes=""/>
+  <junction id="N_ALANDUR_01" type="priority" x="22097.01999999952" y="21831.649999999976" incLanes="" intLanes=""/>
+  <junction id="N_GUINDY_01" type="priority" x="22597.96000000033" y="22881.779999999886" incLanes="" intLanes=""/>
+  <junction id="N_SAIDAPET_01" type="priority" x="24713.039999999353" y="24097.719999999998" incLanes="" intLanes=""/>
+  <junction id="N_KOTTUR_01" type="priority" x="26939.440000000493" y="23987.179999999862" incLanes="" intLanes=""/>
+  <junction id="N_ADYAR_01" type="priority" x="28609.24000000056" y="22826.510000000013" incLanes="" intLanes=""/>
+  <junction id="N_VELACHERY_01" type="priority" x="24379.079999999343" y="19676.119999999893" incLanes="" intLanes=""/>
+  <junction id="N_MADIPAKKAM_01" type="priority" x="22041.359999999255" y="18128.55999999997" incLanes="" intLanes=""/>
+  <junction id="N_TNAGAR_01" type="priority" x="25826.239999999925" y="26584.869999999893" incLanes="" intLanes=""/>
+  <junction id="N_NUNGAMBAKKAM_01" type="priority" x="27050.75999999944" y="28850.939999999915" incLanes="" intLanes=""/>
+  <junction id="N_CENTRAL_01" type="priority" x="30134.32400000056" y="31249.658000000018" incLanes="" intLanes=""/>
+  <junction id="N_MARINA_01" type="priority" x="31503.56000000014" y="27856.079999999878" incLanes="" intLanes=""/>
+  <junction id="N_KOYAMBEDU_01" type="priority" x="22820.59999999981" y="29624.719999999877" incLanes="" intLanes=""/>
+  <junction id="N_ANNANAGAR_01" type="priority" x="23599.840000000368" y="31503.900000000016" incLanes="" intLanes=""/>
+  <junction id="N_PALLIKARANAI_01" type="priority" x="23933.80000000038" y="14922.899999999976" incLanes="" intLanes=""/>
+  <junction id="N_OMR_01" type="priority" x="25380.95999999938" y="11164.539999999899" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_01" type="priority" x="24824.359999999888" y="24429.34000000001" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_02" type="priority" x="26204.72799999983" y="23323.939999999835" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_03" type="priority" x="24267.76000000039" y="20063.009999999977" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_04" type="priority" x="26015.48399999988" y="21168.409999999953" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_05" type="priority" x="27162.079999999976" y="24152.989999999867" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_06" type="priority" x="15807.439999999544" y="14922.899999999976" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_07" type="priority" x="17588.56000000014" y="26308.51999999995" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_08" type="priority" x="22097.01999999952" y="21831.649999999976" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_09" type="priority" x="25993.22000000072" y="26728.571999999953" incLanes="" intLanes=""/>
+  <junction id="NODE_SHELTER_GCC_10" type="priority" x="31392.23999999961" y="28187.69999999989" incLanes="" intLanes=""/>
+  <edge id="E_MUD_TAMB_01_FWD" from="N_MUDICHUR_01" to="N_TAMBARAM_01" priority="1">
+    <lane id="E_MUD_TAMB_01_FWD_0" index="0" speed="13.89" length="4364.8"/>
+  </edge>
+  <edge id="E_MUD_TAMB_01_REV" from="N_TAMBARAM_01" to="N_MUDICHUR_01" priority="1">
+    <lane id="E_MUD_TAMB_01_REV_0" index="0" speed="13.89" length="4364.8"/>
+  </edge>
+  <edge id="E_TAMB_PALLI_01_FWD" from="N_TAMBARAM_01" to="N_PALLIKARANAI_01" priority="1">
+    <lane id="E_TAMB_PALLI_01_FWD_0" index="0" speed="12.5" length="9722.7"/>
+  </edge>
+  <edge id="E_TAMB_PALLI_01_REV" from="N_PALLIKARANAI_01" to="N_TAMBARAM_01" priority="1">
+    <lane id="E_TAMB_PALLI_01_REV_0" index="0" speed="12.5" length="9722.7"/>
+  </edge>
+  <edge id="E_PALLI_OMR_01_FWD" from="N_PALLIKARANAI_01" to="N_OMR_01" priority="2">
+    <lane id="E_PALLI_OMR_01_FWD_0" index="0" speed="16.67" length="4034.6"/>
+  </edge>
+  <edge id="E_PALLI_OMR_01_REV" from="N_OMR_01" to="N_PALLIKARANAI_01" priority="2">
+    <lane id="E_PALLI_OMR_01_REV_0" index="0" speed="16.67" length="4034.6"/>
+  </edge>
+  <edge id="E_TAMB_ALANDUR_01_FWD" from="N_TAMBARAM_01" to="N_ALANDUR_01" priority="2">
+    <lane id="E_TAMB_ALANDUR_01_FWD_0" index="0" speed="18.06" length="11336.5"/>
+  </edge>
+  <edge id="E_TAMB_ALANDUR_01_REV" from="N_ALANDUR_01" to="N_TAMBARAM_01" priority="2">
+    <lane id="E_TAMB_ALANDUR_01_REV_0" index="0" speed="18.06" length="11336.5"/>
+  </edge>
+  <edge id="E_MADIP_VELA_01_FWD" from="N_MADIPAKKAM_01" to="N_VELACHERY_01" priority="1">
+    <lane id="E_MADIP_VELA_01_FWD_0" index="0" speed="11.11" length="2757.1"/>
+  </edge>
+  <edge id="E_MADIP_VELA_01_REV" from="N_VELACHERY_01" to="N_MADIPAKKAM_01" priority="1">
+    <lane id="E_MADIP_VELA_01_REV_0" index="0" speed="11.11" length="2757.1"/>
+  </edge>
+  <edge id="E_VELA_MADIP_01_FWD" from="N_VELACHERY_01" to="N_MADIPAKKAM_01" priority="1">
+    <lane id="E_VELA_MADIP_01_FWD_0" index="0" speed="11.11" length="2757.1"/>
+  </edge>
+  <edge id="E_VELA_MADIP_01_REV" from="N_MADIPAKKAM_01" to="N_VELACHERY_01" priority="1">
+    <lane id="E_VELA_MADIP_01_REV_0" index="0" speed="11.11" length="2757.1"/>
+  </edge>
+  <edge id="E_VELA_GUINDY_01_FWD" from="N_VELACHERY_01" to="N_GUINDY_01" priority="1">
+    <lane id="E_VELA_GUINDY_01_FWD_0" index="0" speed="13.89" length="3661.1"/>
+  </edge>
+  <edge id="E_VELA_GUINDY_01_REV" from="N_GUINDY_01" to="N_VELACHERY_01" priority="1">
+    <lane id="E_VELA_GUINDY_01_REV_0" index="0" speed="13.89" length="3661.1"/>
+  </edge>
+  <edge id="E_VELA_ADYAR_01_FWD" from="N_VELACHERY_01" to="N_ADYAR_01" priority="1">
+    <lane id="E_VELA_ADYAR_01_FWD_0" index="0" speed="12.5" length="5195.6"/>
+  </edge>
+  <edge id="E_VELA_ADYAR_01_REV" from="N_ADYAR_01" to="N_VELACHERY_01" priority="1">
+    <lane id="E_VELA_ADYAR_01_REV_0" index="0" speed="12.5" length="5195.6"/>
+  </edge>
+  <edge id="E_MADIP_ALANDUR_01_FWD" from="N_MADIPAKKAM_01" to="N_ALANDUR_01" priority="1">
+    <lane id="E_MADIP_ALANDUR_01_FWD_0" index="0" speed="12.5" length="3725.4"/>
+  </edge>
+  <edge id="E_MADIP_ALANDUR_01_REV" from="N_ALANDUR_01" to="N_MADIPAKKAM_01" priority="1">
+    <lane id="E_MADIP_ALANDUR_01_REV_0" index="0" speed="12.5" length="3725.4"/>
+  </edge>
+  <edge id="E_POON_PORUR_01_FWD" from="N_POONAMALLEE_01" to="N_PORUR_01" priority="2">
+    <lane id="E_POON_PORUR_01_FWD_0" index="0" speed="16.67" length="6294.6"/>
+  </edge>
+  <edge id="E_POON_PORUR_01_REV" from="N_PORUR_01" to="N_POONAMALLEE_01" priority="2">
+    <lane id="E_POON_PORUR_01_REV_0" index="0" speed="16.67" length="6294.6"/>
+  </edge>
+  <edge id="E_PORUR_RAMA_01_FWD" from="N_PORUR_01" to="N_RAMAPURAM_01" priority="1">
+    <lane id="E_PORUR_RAMA_01_FWD_0" index="0" speed="13.89" length="2977.3"/>
+  </edge>
+  <edge id="E_PORUR_RAMA_01_REV" from="N_RAMAPURAM_01" to="N_PORUR_01" priority="1">
+    <lane id="E_PORUR_RAMA_01_REV_0" index="0" speed="13.89" length="2977.3"/>
+  </edge>
+  <edge id="E_RAMA_GUINDY_01_FWD" from="N_RAMAPURAM_01" to="N_GUINDY_01" priority="1">
+    <lane id="E_RAMA_GUINDY_01_FWD_0" index="0" speed="13.89" length="3506.8"/>
+  </edge>
+  <edge id="E_RAMA_GUINDY_01_REV" from="N_GUINDY_01" to="N_RAMAPURAM_01" priority="1">
+    <lane id="E_RAMA_GUINDY_01_REV_0" index="0" speed="13.89" length="3506.8"/>
+  </edge>
+  <edge id="E_PORUR_KOYAM_01_FWD" from="N_PORUR_01" to="N_KOYAMBEDU_01" priority="1">
+    <lane id="E_PORUR_KOYAM_01_FWD_0" index="0" speed="13.89" length="6480.4"/>
+  </edge>
+  <edge id="E_PORUR_KOYAM_01_REV" from="N_KOYAMBEDU_01" to="N_PORUR_01" priority="1">
+    <lane id="E_PORUR_KOYAM_01_REV_0" index="0" speed="13.89" length="6480.4"/>
+  </edge>
+  <edge id="E_ALANDUR_GUINDY_01_FWD" from="N_ALANDUR_01" to="N_GUINDY_01" priority="2">
+    <lane id="E_ALANDUR_GUINDY_01_FWD_0" index="0" speed="16.67" length="1163.4"/>
+  </edge>
+  <edge id="E_ALANDUR_GUINDY_01_REV" from="N_GUINDY_01" to="N_ALANDUR_01" priority="2">
+    <lane id="E_ALANDUR_GUINDY_01_REV_0" index="0" speed="16.67" length="1163.4"/>
+  </edge>
+  <edge id="E_GUINDY_SAIDA_01_FWD" from="N_GUINDY_01" to="N_SAIDAPET_01" priority="2">
+    <lane id="E_GUINDY_SAIDA_01_FWD_0" index="0" speed="15.28" length="2394.4"/>
+  </edge>
+  <edge id="E_GUINDY_SAIDA_01_REV" from="N_SAIDAPET_01" to="N_GUINDY_01" priority="2">
+    <lane id="E_GUINDY_SAIDA_01_REV_0" index="0" speed="15.28" length="2394.4"/>
+  </edge>
+  <edge id="E_SAIDA_BRIDGE_01_FWD" from="N_SAIDAPET_01" to="N_KOTTUR_01" priority="1">
+    <lane id="E_SAIDA_BRIDGE_01_FWD_0" index="0" speed="11.11" length="2169.6"/>
+  </edge>
+  <edge id="E_SAIDA_BRIDGE_01_REV" from="N_KOTTUR_01" to="N_SAIDAPET_01" priority="1">
+    <lane id="E_SAIDA_BRIDGE_01_REV_0" index="0" speed="11.11" length="2169.6"/>
+  </edge>
+  <edge id="E_KOTTUR_RIVER_01_FWD" from="N_KOTTUR_01" to="N_ADYAR_01" priority="1">
+    <lane id="E_KOTTUR_RIVER_01_FWD_0" index="0" speed="11.11" length="2001.0"/>
+  </edge>
+  <edge id="E_KOTTUR_RIVER_01_REV" from="N_ADYAR_01" to="N_KOTTUR_01" priority="1">
+    <lane id="E_KOTTUR_RIVER_01_REV_0" index="0" speed="11.11" length="2001.0"/>
+  </edge>
+  <edge id="E_SAIDA_TNAGAR_01_FWD" from="N_SAIDAPET_01" to="N_TNAGAR_01" priority="1">
+    <lane id="E_SAIDA_TNAGAR_01_FWD_0" index="0" speed="12.5" length="2726.4"/>
+  </edge>
+  <edge id="E_SAIDA_TNAGAR_01_REV" from="N_TNAGAR_01" to="N_SAIDAPET_01" priority="1">
+    <lane id="E_SAIDA_TNAGAR_01_REV_0" index="0" speed="12.5" length="2726.4"/>
+  </edge>
+  <edge id="E_ADYAR_MARINA_01_FWD" from="N_ADYAR_01" to="N_MARINA_01" priority="1">
+    <lane id="E_ADYAR_MARINA_01_FWD_0" index="0" speed="13.89" length="5790.6"/>
+  </edge>
+  <edge id="E_ADYAR_MARINA_01_REV" from="N_MARINA_01" to="N_ADYAR_01" priority="1">
+    <lane id="E_ADYAR_MARINA_01_REV_0" index="0" speed="13.89" length="5790.6"/>
+  </edge>
+  <edge id="E_TNAGAR_NUNGAM_01_FWD" from="N_TNAGAR_01" to="N_NUNGAMBAKKAM_01" priority="1">
+    <lane id="E_TNAGAR_NUNGAM_01_FWD_0" index="0" speed="12.5" length="2572.1"/>
+  </edge>
+  <edge id="E_TNAGAR_NUNGAM_01_REV" from="N_NUNGAMBAKKAM_01" to="N_TNAGAR_01" priority="1">
+    <lane id="E_TNAGAR_NUNGAM_01_REV_0" index="0" speed="12.5" length="2572.1"/>
+  </edge>
+  <edge id="E_NUNGAM_CENTRAL_01_FWD" from="N_NUNGAMBAKKAM_01" to="N_CENTRAL_01" priority="1">
+    <lane id="E_NUNGAM_CENTRAL_01_FWD_0" index="0" speed="12.5" length="3850.2"/>
+  </edge>
+  <edge id="E_NUNGAM_CENTRAL_01_REV" from="N_CENTRAL_01" to="N_NUNGAMBAKKAM_01" priority="1">
+    <lane id="E_NUNGAM_CENTRAL_01_REV_0" index="0" speed="12.5" length="3850.2"/>
+  </edge>
+  <edge id="E_CENTRAL_MARINA_01_FWD" from="N_CENTRAL_01" to="N_MARINA_01" priority="1">
+    <lane id="E_CENTRAL_MARINA_01_FWD_0" index="0" speed="13.89" length="3664.5"/>
+  </edge>
+  <edge id="E_CENTRAL_MARINA_01_REV" from="N_MARINA_01" to="N_CENTRAL_01" priority="1">
+    <lane id="E_CENTRAL_MARINA_01_REV_0" index="0" speed="13.89" length="3664.5"/>
+  </edge>
+  <edge id="E_KOYAM_ANNANAGAR_01_FWD" from="N_KOYAMBEDU_01" to="N_ANNANAGAR_01" priority="1">
+    <lane id="E_KOYAM_ANNANAGAR_01_FWD_0" index="0" speed="13.89" length="2036.7"/>
+  </edge>
+  <edge id="E_KOYAM_ANNANAGAR_01_REV" from="N_ANNANAGAR_01" to="N_KOYAMBEDU_01" priority="1">
+    <lane id="E_KOYAM_ANNANAGAR_01_REV_0" index="0" speed="13.89" length="2036.7"/>
+  </edge>
+  <edge id="E_ANNANAGAR_CENTRAL_01_FWD" from="N_ANNANAGAR_01" to="N_CENTRAL_01" priority="2">
+    <lane id="E_ANNANAGAR_CENTRAL_01_FWD_0" index="0" speed="15.28" length="6362.8"/>
+  </edge>
+  <edge id="E_ANNANAGAR_CENTRAL_01_REV" from="N_CENTRAL_01" to="N_ANNANAGAR_01" priority="2">
+    <lane id="E_ANNANAGAR_CENTRAL_01_REV_0" index="0" speed="15.28" length="6362.8"/>
+  </edge>
+  <edge id="E_KOYAM_TNAGAR_01_FWD" from="N_KOYAMBEDU_01" to="N_TNAGAR_01" priority="1">
+    <lane id="E_KOYAM_TNAGAR_01_FWD_0" index="0" speed="12.5" length="4231.3"/>
+  </edge>
+  <edge id="E_KOYAM_TNAGAR_01_REV" from="N_TNAGAR_01" to="N_KOYAMBEDU_01" priority="1">
+    <lane id="E_KOYAM_TNAGAR_01_REV_0" index="0" speed="12.5" length="4231.3"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_01_N_SAIDAPET_01_FWD" from="NODE_SHELTER_GCC_01" to="N_SAIDAPET_01" priority="1">
+    <lane id="E_SHELTER_GCC_01_N_SAIDAPET_01_FWD_0" index="0" speed="9.72" length="350.7"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_01_N_SAIDAPET_01_REV" from="N_SAIDAPET_01" to="NODE_SHELTER_GCC_01" priority="1">
+    <lane id="E_SHELTER_GCC_01_N_SAIDAPET_01_REV_0" index="0" speed="9.72" length="350.7"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_02_N_GUINDY_01_FWD" from="NODE_SHELTER_GCC_02" to="N_GUINDY_01" priority="1">
+    <lane id="E_SHELTER_GCC_02_N_GUINDY_01_FWD_0" index="0" speed="11.11" length="3538.3"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_02_N_GUINDY_01_REV" from="N_GUINDY_01" to="NODE_SHELTER_GCC_02" priority="1">
+    <lane id="E_SHELTER_GCC_02_N_GUINDY_01_REV_0" index="0" speed="11.11" length="3538.3"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_03_N_VELACHERY_01_FWD" from="NODE_SHELTER_GCC_03" to="N_VELACHERY_01" priority="1">
+    <lane id="E_SHELTER_GCC_03_N_VELACHERY_01_FWD_0" index="0" speed="9.72" length="404.0"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_03_N_VELACHERY_01_REV" from="N_VELACHERY_01" to="NODE_SHELTER_GCC_03" priority="1">
+    <lane id="E_SHELTER_GCC_03_N_VELACHERY_01_REV_0" index="0" speed="9.72" length="404.0"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_04_N_GUINDY_01_FWD" from="NODE_SHELTER_GCC_04" to="N_GUINDY_01" priority="1">
+    <lane id="E_SHELTER_GCC_04_N_GUINDY_01_FWD_0" index="0" speed="11.11" length="3746.2"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_04_N_GUINDY_01_REV" from="N_GUINDY_01" to="NODE_SHELTER_GCC_04" priority="1">
+    <lane id="E_SHELTER_GCC_04_N_GUINDY_01_REV_0" index="0" speed="11.11" length="3746.2"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_05_N_KOTTUR_01_FWD" from="NODE_SHELTER_GCC_05" to="N_KOTTUR_01" priority="1">
+    <lane id="E_SHELTER_GCC_05_N_KOTTUR_01_FWD_0" index="0" speed="9.72" length="273.4"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_05_N_KOTTUR_01_REV" from="N_KOTTUR_01" to="NODE_SHELTER_GCC_05" priority="1">
+    <lane id="E_SHELTER_GCC_05_N_KOTTUR_01_REV_0" index="0" speed="9.72" length="273.4"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_06_N_TAMBARAM_01_FWD" from="NODE_SHELTER_GCC_06" to="N_TAMBARAM_01" priority="1">
+    <lane id="E_SHELTER_GCC_06_N_TAMBARAM_01_FWD_0" index="0" speed="11.11" length="2122.0"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_06_N_TAMBARAM_01_REV" from="N_TAMBARAM_01" to="NODE_SHELTER_GCC_06" priority="1">
+    <lane id="E_SHELTER_GCC_06_N_TAMBARAM_01_REV_0" index="0" speed="11.11" length="2122.0"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_07_N_PORUR_01_FWD" from="NODE_SHELTER_GCC_07" to="N_PORUR_01" priority="1">
+    <lane id="E_SHELTER_GCC_07_N_PORUR_01_FWD_0" index="0" speed="9.72" length="393.8"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_07_N_PORUR_01_REV" from="N_PORUR_01" to="NODE_SHELTER_GCC_07" priority="1">
+    <lane id="E_SHELTER_GCC_07_N_PORUR_01_REV_0" index="0" speed="9.72" length="393.8"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_08_N_ALANDUR_01_FWD" from="NODE_SHELTER_GCC_08" to="N_ALANDUR_01" priority="1">
+    <lane id="E_SHELTER_GCC_08_N_ALANDUR_01_FWD_0" index="0" speed="9.72" length="0.0"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_08_N_ALANDUR_01_REV" from="N_ALANDUR_01" to="NODE_SHELTER_GCC_08" priority="1">
+    <lane id="E_SHELTER_GCC_08_N_ALANDUR_01_REV_0" index="0" speed="9.72" length="0.0"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_09_N_TNAGAR_01_FWD" from="NODE_SHELTER_GCC_09" to="N_TNAGAR_01" priority="1">
+    <lane id="E_SHELTER_GCC_09_N_TNAGAR_01_FWD_0" index="0" speed="9.72" length="217.5"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_09_N_TNAGAR_01_REV" from="N_TNAGAR_01" to="NODE_SHELTER_GCC_09" priority="1">
+    <lane id="E_SHELTER_GCC_09_N_TNAGAR_01_REV_0" index="0" speed="9.72" length="217.5"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_10_N_MARINA_01_FWD" from="NODE_SHELTER_GCC_10" to="N_MARINA_01" priority="1">
+    <lane id="E_SHELTER_GCC_10_N_MARINA_01_FWD_0" index="0" speed="9.72" length="350.7"/>
+  </edge>
+  <edge id="E_SHELTER_GCC_10_N_MARINA_01_REV" from="N_MARINA_01" to="NODE_SHELTER_GCC_10" priority="1">
+    <lane id="E_SHELTER_GCC_10_N_MARINA_01_REV_0" index="0" speed="9.72" length="350.7"/>
+  </edge>
+</net>

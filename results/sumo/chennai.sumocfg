@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<configuration>
+  <input>
+    <net-file value="chennai.net.xml"/>
+    <route-files value="chennai.rou.xml"/>
+  </input>
+  <time>
+    <begin value="0"/>
+    <end value="3600"/>
+    <step-length value="1.0"/>
+  </time>
+</configuration>

@@ -1,0 +1,51 @@
+{
+  "scenario_id": "CYCLONE_SURGE_COASTAL",
+  "name": "Bay of Bengal Cyclone Storm Surge & Coastal Inundation",
+  "description": "Coastal surge and tidal backwater flooding impacting Marina, Adyar Estuary, Kotturpuram, and OMR Sholinganallur corridors.",
+  "time_step_seconds": 30,
+  "duration_seconds": 3600,
+  "hazard_evolution": [
+    {
+      "time_seconds": 0,
+      "description": "T=0: Cyclone landfall warning. High winds and tidal surge along Marina and Adyar Estuary.",
+      "affected_nodes": {
+        "N_MARINA_01": {"water_depth_m": 0.25, "hazard_level": 0.42, "blocked": false},
+        "N_ADYAR_01": {"water_depth_m": 0.20, "hazard_level": 0.33, "blocked": false}
+      },
+      "affected_edges": {
+        "E_ADYAR_MARINA_01": {"hazard_level": 0.45, "speed_factor": 0.55, "blocked": false},
+        "E_CENTRAL_MARINA_01": {"hazard_level": 0.35, "speed_factor": 0.65, "blocked": false}
+      }
+    },
+    {
+      "time_seconds": 900,
+      "description": "T=15min: Coastal storm surge breaches Kamarajar Salai and Buckingham Canal.",
+      "affected_nodes": {
+        "N_MARINA_01": {"water_depth_m": 0.75, "hazard_level": 1.0, "blocked": true},
+        "N_ADYAR_01": {"water_depth_m": 0.50, "hazard_level": 0.83, "blocked": false},
+        "N_OMR_01": {"water_depth_m": 0.40, "hazard_level": 0.67, "blocked": false}
+      },
+      "affected_edges": {
+        "E_ADYAR_MARINA_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_CENTRAL_MARINA_01": {"hazard_level": 0.90, "speed_factor": 0.15, "blocked": false},
+        "E_PALLI_OMR_01": {"hazard_level": 0.65, "speed_factor": 0.35, "blocked": false}
+      }
+    },
+    {
+      "time_seconds": 1800,
+      "description": "T=30min: Peak coastal inundation; Marina and Adyar Estuary severed. Inland Guindy & Anna Nagar shelters remain open.",
+      "affected_nodes": {
+        "N_MARINA_01": {"water_depth_m": 1.15, "hazard_level": 1.0, "blocked": true},
+        "N_ADYAR_01": {"water_depth_m": 0.85, "hazard_level": 1.0, "blocked": true},
+        "N_KOTTUR_01": {"water_depth_m": 0.55, "hazard_level": 0.90, "blocked": false},
+        "N_PALLIKARANAI_01": {"water_depth_m": 0.65, "hazard_level": 1.0, "blocked": true}
+      },
+      "affected_edges": {
+        "E_ADYAR_MARINA_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_CENTRAL_MARINA_01": {"hazard_level": 1.0, "speed_factor": 0.0, "blocked": true},
+        "E_KOTTUR_RIVER_01": {"hazard_level": 0.95, "speed_factor": 0.0, "blocked": true},
+        "E_TAMB_PALLI_01": {"hazard_level": 0.80, "speed_factor": 0.20, "blocked": false}
+      }
+    }
+  ]
+}
