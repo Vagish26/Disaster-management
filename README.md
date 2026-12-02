@@ -5,7 +5,15 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Latency SLA](https://img.shields.io/badge/Replanning%20SLA-%3C%201s%20(Measured%200.3ms)-brightgreen)
 
-An enterprise-grade, research-ready platform for real-time disaster evacuation routing, dynamic congestion modeling, and discrete-event hazard simulation calibrated for the **Chennai Metropolitan Area (`CHENNAI`)**, featuring historical replay of the catastrophic **2015 Adyar River & Chembarambakkam Mega-Flood**.
+## Project Description
+
+**Chennai Resilient Nav** is a multi-criteria disaster evacuation routing, discrete-time traffic simulation, and flood susceptibility decision-support platform calibrated for the **Chennai Metropolitan Area (`CHENNAI`)**, featuring historical replay of the **2015 Adyar River & Chembarambakkam Mega-Flood** as well as coastal cyclone surge scenarios.
+
+The platform separates workflows for two distinct audiences:
+- **Citizen / Emergency Mode**: One-click nearest relief shelter finder, OSRM road-snapped turn-by-turn directions with Google Maps handoff, plain-English route explanations (*"Avoided Saidapet Bridge — flooded, 85 cm"*), Fastest vs. Safest route comparison, vulnerable-user options (walking, wheelchair/step-free, avoid stairs, elderly-friendly), shelter cards with live occupancy & phone numbers, WhatsApp/SMS sharing, tap-to-call SOS (`1913` / `1070` / `108`), citizen hazard reporting with photo upload, **English / தமிழ் / हिन्दी** localization, and **PWA offline caching**.
+- **Analyst / Research Mode**: Side-by-side comparison of **Dijkstra**, **A\***, **Time-Dependent A\* (FIFO)**, and **D\* Lite** incremental replanning; 30-second discrete-time BPR congestion simulation with animated evacuee playback; 30-seed statistical benchmarks with 95% confidence intervals and paired Wilcoxon tests (`Chart.js` bar & scatter plots); spatial-split flood susceptibility ML evaluation with explicit research honesty disclaimers; and **CSV / PDF / SUMO XML** exports.
+
+> **Disclaimer:** Decision support and research prototype only — not an official government emergency advisory. Always verify with [GCC (1913)](https://chennaicorporation.gov.in), [TNDMA (1070)](https://www.tnsdma.tn.gov.in), and [IMD Chennai](https://mausam.imd.gov.in).
 
 ---
 
@@ -114,12 +122,15 @@ Disaster Management/
 ├── data/
 │   ├── raw/
 │   │   ├── chennai_elevation_dem.json # Copernicus DEM elevation grid
+│   │   ├── chennai_hospitals.json     # Major Chennai emergency hospitals
 │   │   ├── chennai_shelters.json      # Official GCC relief centers
 │   │   └── imd_historical_rainfall_2015.json # IMD 2015 precipitation
 │   ├── processed/
-│   │   └── chennai_city_network.json  # Processed road network with slopes
+│   │   ├── chennai_city_network.json  # Processed road network with slopes
+│   │   └── osrm_geometry_cache.json   # Cached OSRM road-snapped geometries
 │   └── scenarios/
-│       └── chennai_2015_flood_replay.json # Adyar flood replay timeline
+│       ├── chennai_2015_flood_replay.json # Adyar flood replay timeline
+│       └── cyclone_surge_coastal.json # Coastal storm surge scenario
 ├── docs/
 │   ├── DATA.md                        # Dataset registry, sources, licenses
 │   ├── COST_MODEL.md                  # Normalizations, FIFO proofs, AHP
@@ -131,18 +142,19 @@ Disaster Management/
 │   └── sumo/                          # Exported SUMO network and route XMLs
 ├── src/
 │   ├── config.py                      # System configuration & AHP weights
-│   ├── utils/                         # Geo distance, slopes, structured logging
+│   ├── utils/                         # Geo distance, OSRM snapping, logging
 │   ├── data_ingestion/                # DEM, shelter, weather & mock feeds
 │   ├── routing/                       # Dijkstra, A*, TD-A*, D* Lite, FIFO
 │   ├── simulator/                     # Discrete-time engine, BPR congestion
 │   ├── ml/                            # Spatial splits, susceptibility model
 │   ├── api/                           # FastAPI endpoints, auth, rate limiter
-│   └── web/static/                    # Interactive Leaflet dashboard UI
+│   └── web/static/                    # Citizen/Analyst Leaflet PWA UI (EN/TA/HI)
 ├── scripts/
 │   ├── generate_chennai_network.py    # Builds city network from DEM
+│   ├── precache_road_geometry.py      # Pre-caches OSRM street geometries
 │   ├── run_all_experiments.py         # 30-seed benchmarking harness
 │   └── reproduce_all.py               # Master one-command reproduction script
-├── tests/                             # 19 unit & SLA integration tests
+├── tests/                             # 25 unit & SLA integration tests
 ├── Dockerfile                         # Production multi-stage container
 ├── docker-compose.yml                 # Container orchestration
 └── requirements.txt                   # Pinned Python dependencies
