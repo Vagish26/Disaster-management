@@ -69,8 +69,8 @@ sudo usermod -aG docker $USER
 
 ### Step 2: Clone & Deploy
 ```bash
-git clone https://github.com/organization/disaster-management.git
-cd disaster-management
+git clone https://github.com/Vagish26/Disaster-management.git
+cd Disaster-management
 cp .env.example .env
 # Edit .env with your chosen API keys
 nano .env

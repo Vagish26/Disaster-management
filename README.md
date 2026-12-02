@@ -1,6 +1,6 @@
 # Multi-Criteria Disaster Evacuation Routing, Simulation, & Benchmarking Platform
 
-[![CI Build & Automated Tests](https://github.com/organization/disaster-management/actions/workflows/ci.yml/badge.svg)](https://github.com/organization/disaster-management/actions)
+[![CI Build & Automated Tests](https://github.com/Vagish26/Disaster-management/actions/workflows/ci.yml/badge.svg)](https://github.com/Vagish26/Disaster-management/actions)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Latency SLA](https://img.shields.io/badge/Replanning%20SLA-%3C%201s%20(Measured%200.3ms)-brightgreen)
@@ -80,8 +80,8 @@ An enterprise-grade, research-ready platform for real-time disaster evacuation r
 
 ### 1. Installation
 ```bash
-git clone https://github.com/organization/disaster-management.git
-cd "Disaster Management"
+git clone https://github.com/Vagish26/Disaster-management.git
+cd Disaster-management
 pip install -r requirements.txt
 ```
 
